@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todoist Clone - HTML/JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-container" class="login-body">
+        <div class="login-card">
+            <h2 id="auth-title">Жүйеге кіру</h2>
+            <p id="auth-message" class="message"></p>
+            
+            <form id="auth-form">
+                <input type="email" id="auth-email" placeholder="Email" required>
+                <input type="password" id="auth-password" placeholder="Пароль" required minlength="6">
+                <button type="submit" id="auth-submit-btn">Кіру</button>
+            </form>
+            
+            <p id="toggle-auth-text" style="margin-top: 15px; font-size: 14px; text-align: center; cursor: pointer; color: #db4c3f;">
+                Аккаунтыңыз жоқ па? Тіркелу
+            </p>
+        </div>
+    </div>
+
+    <div id="app-container" class="app-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <span class="avatar" id="user-avatar">U</span>
+                <span class="username" id="user-display-name">user@mail.com</span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active">📥 Входящие</a>
+                <a href="#">📅 Сегодня</a>
+                <a href="#">🗓️ Предстоящее</a>
+            </nav>
+            <a href="#" id="logout-btn" class="logout-btn" style="display: block; margin-top: auto; color: #555; text-decoration: none; font-size: 14px; padding: 10px;">🚪 Шығу</a>
+        </aside>
+
+        <main class="main-content">
+            <h1>Входящие</h1>
+
+            <ul class="task-list" id="task-list"></ul>
+
+            <div class="add-task-container">
+                <form id="task-form">
+                    <input type="text" id="task-text" placeholder="Выучить 5 фраз на местно..." required class="task-input">
+                    <input type="text" placeholder="Описание" class="task-desc">
+                    
+                    <div class="form-actions">
+                        <div class="meta-buttons">
+                            <label class="meta-input">
+                                📅 Срок
+                                <input type="date" id="task-date">
+                            </label>
+                            <button type="button" class="btn-secondary">📎 Вложение</button>
+                            <button type="button" class="btn-secondary">🚩 Приоритет</button>
+                        </div>
+                        <div class="submit-buttons">
+                            <button type="button" class="btn-cancel" id="btn-cancel-input">Отмена</button>
+                            <button type="submit" class="btn-submit">➔</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
